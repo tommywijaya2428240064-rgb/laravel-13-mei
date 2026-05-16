@@ -12,8 +12,9 @@ class FakultasController extends Controller
      */
     public function index()
     {
-        $data = fakultas::orderByDesc("created_at")->get();
-        return view('fakultas.list-fakultas', ['fakultas' => $data,]);
+        $data = Fakultas::orderByDesc('created_at')->get();
+
+        return view('fakultas.list-fakultas', ['fakultas' => $data]);
     }
 
     /**
@@ -29,10 +30,21 @@ class FakultasController extends Controller
      */
     public function store(Request $request)
     {
+        $validated = $request->validate([
+            'nama_fakultas' => ['required', 'max:5'],
+            'nama_dekan' => ['required', 'max:5'],
+        ], [
+            'nama_fakultas.required' => 'nama fakultas wajib di isi WOIIII,tidak boleh kosong',
+            'nama_dekan.required' => 'nama dekan wajib di isi BOSSSSSSSS',
+            'nama_fakultas.max ' => 'nama fakultas,maksimal 5  BOSSSSSSSS',
+            'nama_dekan.max' => 'nama dekan,maksimal 5 karakter yeee',
+        ]);
+
         Fakultas::create([
             'nama_fakultas' => $request->nama_fakultas,
-            'nama_dekan' => $request->nama_dekan
+            'nama_dekan' => $request->nama_dekan,
         ]);
+
         return redirect('/fakultas');
     }
 
@@ -41,8 +53,8 @@ class FakultasController extends Controller
      */
     public function show(Fakultas $fakulta)
     {
-        return view("fakultas.detail-fakultas",[
-            "fakultas" => $fakulta
+        return view('fakultas.detail-fakultas', [
+            'fakultas' => $fakulta,
         ]);
     }
 
@@ -51,8 +63,9 @@ class FakultasController extends Controller
      */
     public function edit(Fakultas $fakulta)
     {
-        return view('fakultas.edit-fakultas',[
-            'fakultas'=> $fakulta
+
+        return view('fakultas.edit-fakultas', [
+            'fakultas' => $fakulta,
         ]);
     }
 
@@ -61,12 +74,21 @@ class FakultasController extends Controller
      */
     public function update(Request $request, Fakultas $fakulta)
     {
+        $validated = $request->validate([
+            'nama_fakultas' => ['required', 'max:5'],
+            'nama_dekan' => ['required', 'max:5'],
+        ], [
+            'nama_fakultas.required' => 'nama fakultas wajib di isi WOIIII,tidak boleh kosong',
+            'nama_dekan.required' => 'nama dekan wajib di isi BOSSSSSSSS',
+            'nama_fakultas.max' => 'nama fakultas,maksimal 5  BOSSSSSSSS',
+            'nama_dekan.max' => 'nama dekan,maksimal 5 karakter yeee',
+        ]);
         $fakulta->update([
-              "nama_fakultas"=> $request->nama_fakultas,
-              "nama_dekan" => $request->nama_dekan
+            'nama_fakultas' => $request->nama_fakultas,
+            'nama_dekan' => $request->nama_dekan,
         ]);
 
-        return redirect("/fakultas");
+        return redirect('/fakultas');
     }
 
     /**
